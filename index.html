@@ -7,14 +7,16 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f7f4fa;
       color: #29243a;
+      line-height: 1.5;
     }
     header {
-      background: #6c3b91;
+      background: #5b3291;
       color: white;
       padding: 24px 18px;
       text-align: center;
@@ -26,243 +28,246 @@
       justify-content: center;
       gap: 20px;
       flex-wrap: wrap;
-      padding: 15px;
+      padding: 14px;
       background: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
     nav a {
-      color: #6c3b91;
       text-decoration: none;
-      font-weight: bold;
-    }
-    .hero, .box {
-      max-width: 900px;
-      margin: 25px auto;
-      padding: 30px 20px;
-      background: white;
-      border-radius: 18px;
-    }
-    .hero { text-align: center; }
-    .hero h2, .box h2 { color: #6c3b91; margin-top: 0; }
-    .hero p { line-height: 1.7; }
-    .btn {
-      display: inline-block;
-      background: #6c3b91;
-      color: white;
-      padding: 12px 22px;
-      border: none;
-      border-radius: 10px;
-      text-decoration: none;
-      margin: 8px 6px 0 0;
+      color: #4b287a;
       font-weight: bold;
       cursor: pointer;
     }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+    .container {
       max-width: 900px;
-      margin: auto;
-      padding: 15px;
+      margin: 24px auto;
+      padding: 0 16px;
     }
-    .feature {
+    .card {
       background: white;
+      border-radius: 12px;
       padding: 22px;
-      border-radius: 15px;
-      text-align: center;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
     }
-    .feature h3 { color: #6c3b91; }
-    .field {
-      margin-bottom: 14px;
-    }
-    .field label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 6px;
-    }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #cfc6dc;
+    .btn {
+      display: inline-block;
+      background: #5b3291;
+      color: white;
+      border: none;
+      padding: 10px 18px;
       border-radius: 8px;
       font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-right: 10px;
+      margin-top: 8px;
     }
-    #profilesList {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
+    .btn:hover { background: #462373; }
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      font-weight: bold;
     }
-    .profile-card {
-      border: 1px solid #e3dcef;
-      border-radius: 12px;
-      padding: 15px;
-      background: #faf8fd;
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
     }
-    .status-msg {
+    textarea { min-height: 90px; }
+    .profile-item {
+      border: 1px solid #e3dcf0;
+      background: #fbf9fe;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .status {
       margin-top: 12px;
       font-weight: bold;
-      color: #6c3b91;
     }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #62586e;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>❤️ Able Hearts Matrimony</h1>
-  <p>A platform built with love, respect and inclusion.</p>
-</header>
+  <header id="home">
+    <h1>Able Hearts Matrimony</h1>
+    <p>A platform built with love, respect and inclusion.</p>
+  </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#register">Register</a>
-  <a href="#profiles">Profiles</a>
-  <a href="#features">Features</a>
-  <a href="#about">About</a>
-  <a href="#contact">Contact</a>
-</nav>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#register">Register</a>
+    <a href="#profiles">Profiles</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-<section class="hero" id="home">
-  <h2>Every Heart Deserves Love</h2>
-  <p>
-    Welcome to Able Hearts Matrimony, a matrimonial platform
-    created especially for persons with disabilities.
-    Meet people, build meaningful relationships and find
-    your life partner with dignity and respect.
-  </p>
-  <a class="btn" href="#register">Create Profile</a>
-  <a class="btn" href="#profiles">View Profiles</a>
-</section>
+  <div class="container">
+    <section class="card">
+      <h2>Every Heart Deserves Love</h2>
+      <p>Welcome to Able Hearts Matrimony, a matrimonial platform created especially for persons with disabilities. Meet people, build meaningful relationships and find your life partner with dignity and respect.</p>
+      <a class="btn" href="#register">Create Profile</a>
+      <a class="btn" href="#profiles">View Profiles</a>
+    </section>
 
-<section class="box" id="register">
-  <h2>Register Your Profile</h2>
-  <form id="profileForm">
-    <div class="field">
-      <label for="fullName">Full Name</label>
-      <input type="text" id="fullName" required placeholder="Enter full name" />
-    </div>
-    <div class="field">
-      <label for="age">Age</label>
-      <input type="number" id="age" min="18" max="99" required placeholder="Enter age" />
-    </div>
-    <div class="field">
-      <label for="city">City / District</label>
-      <input type="text" id="city" required placeholder="Enter city" />
-    </div>
-    <div class="field">
-      <label for="disabilityInfo">Disability / Accessibility Preference</label>
-      <input type="text" id="disabilityInfo" placeholder="Optional details" />
-    </div>
-    <div class="field">
-      <label for="bio">About Yourself & Partner Expectations</label>
-      <textarea id="bio" rows="3" placeholder="Write a short note..."></textarea>
-    </div>
-    <button type="submit" class="btn">Save Profile</button>
-  </form>
-  <div id="formStatus" class="status-msg"></div>
-</section>
+    <section class="card" id="register">
+      <h2>Register Your Profile</h2>
+      <form id="profileForm">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" placeholder="Enter full name" required />
 
-<section class="box" id="profiles">
-  <h2>Registered Profiles</h2>
-  <button type="button" class="btn" onclick="loadProfiles()">Refresh Profiles</button>
-  <div id="profilesList">Loading profiles...</div>
-</section>
+        <label for="gender">Gender</label>
+        <select id="gender" required>
+          <option value="">Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
 
-<section class="features" id="features">
-  <div class="feature">
-    <h3>💗 Inclusive Matrimony</h3>
-    <p>A welcoming matrimonial platform for persons with disabilities.</p>
-  </div>
-  <div class="feature">
-    <h3>🔒 Privacy & Respect</h3>
-    <p>Your dignity, privacy and personal choices matter.</p>
-  </div>
-  <div class="feature">
-    <h3>🤝 Meaningful Connections</h3>
-    <p>Find friendship, companionship and a compatible life partner.</p>
-  </div>
-</section>
+        <label for="age">Age</label>
+        <input id="age" type="number" placeholder="Enter age" min="18" max="100" required />
 
-<section class="hero" id="about">
-  <h2>About Able Hearts</h2>
-  <p>
-    We believe disability should never be a barrier to love,
-    companionship or marriage. Our goal is to help people
-    connect with understanding and mutual respect.
-  </p>
-</section>
+        <label for="city">City / District</label>
+        <input id="city" type="text" placeholder="Enter city" required />
 
-<footer id="contact">
-  <p>Able Hearts Matrimony</p>
-  <p>Love, Respect, Inclusion.</p>
-  <p>Our journey begins here.</p>
-</footer>
+        <label for="disability">Disability / Accessibility Preference</label>
+        <input id="disability" type="text" placeholder="Disability type & accessibility preference" />
 
-<script>
-  const SUPABASE_URL = "https://bcjqtprcdypupepjfuvu.supabase.co/rest/v1/;
-  const SUPABASE_KEY = "sb_publishable_qwHutoLwMvd9cluxJ9KDBQ_tiHC0AUz";
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        <label for="bio">About Yourself &amp; Partner Expectations</label>
+        <textarea id="bio" placeholder="Write a short note..."></textarea>
 
-  const form = document.getElementById("profileForm");
-  const formStatus = document.getElementById("formStatus");
-  const profilesList = document.getElementById("profilesList");
+        <button class="btn" type="submit">Save Profile</button>
+        <div class="status" id="formStatus"></div>
+      </form>
+    </section>
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    formStatus.textContent = "Saving profile...";
+    <section class="card" id="profiles">
+      <h2>Registered Profiles</h2>
+      <button class="btn" type="button" id="refreshBtn">Refresh Profiles</button>
+      <div id="profilesList">Loading profiles...</div>
+    </section>
 
-    const newProfile = {
-      full_name: document.getElementById("fullName").value.trim(),
-      age: Number(document.getElementById("age").value),
-      city: document.getElementById("city").value.trim(),
-      disability_info: document.getElementById("disabilityInfo").value.trim(),
-      bio: document.getElementById("bio").value.trim()
-    };
-
-    const { error } = await supabaseClient.from("profiles").insert([newProfile]);
-
-    if (error) {
-      formStatus.textContent = "Error saving profile: " + error.message;
-    } else {
-      formStatus.textContent = "Profile saved successfully!";
-      form.reset();
-      loadProfiles();
-    }
-  });
-
-  async function loadProfiles() {
-    profilesList.innerHTML = "Loading profiles...";
-    const { data, error } = await supabaseClient
-      .from("profiles")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      profilesList.innerHTML = `<p>Could not load profiles: ${error.message}</p>`;
-      return;
-    }
-
-    if (!data || data.length === 0) {
-      profilesList.innerHTML = "<p>No profiles found yet.</p>";
-      return;
-    }
-
-    profilesList.innerHTML = data.map(p => `
-      <div class="profile-card">
-        <h3>${p.full_name || "Member"} (${p.age || "-"})</h3>
-        <p><strong>City:</strong> ${p.city || "-"}</p>
-        ${p.disability_info ? `<p><strong>Details:</strong> ${p.disability_info}</p>` : ""}
-        ${p.bio ? `<p>${p.bio}</p>` : ""}
+    <section class="card" id="features">
+      <h2>Features</h2>
+      <div class="grid-3">
+        <div>
+          <h3>Inclusive Matrimony</h3>
+          <p>A welcoming matrimonial platform for persons with disabilities.</p>
+        </div>
+        <div>
+          <h3>Privacy &amp; Respect</h3>
+          <p>Your dignity, privacy and personal choices matter.</p>
+        </div>
+        <div>
+          <h3>Meaningful Connections</h3>
+          <p>Find friendship, companionship and a compatible life partner.</p>
+        </div>
       </div>
-    `).join("");
-  }
+    </section>
 
-  loadProfiles();
-</script>
+    <section class="card" id="about">
+      <h2>About Able Hearts</h2>
+      <p>Able Hearts Matrimony aims to provide a respectful, accessible, and supportive space to connect individuals and families.</p>
+    </section>
 
+    <section class="card" id="contact">
+      <h2>Contact</h2>
+      <p>For support and feedback, reach out via our official page.</p>
+    </section>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://bcjqtprcdypupepjfuvu.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_qwHutoLwMvd9cluxJ9KDBQ_tiHC0AUz";
+
+    const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const form = document.getElementById("profileForm");
+    const statusEl = document.getElementById("formStatus");
+    const profilesList = document.getElementById("profilesList");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    function escapeText(value) {
+      const div = document.createElement("div");
+      div.textContent = value || "";
+      return div.innerHTML;
+    }
+
+    async function loadProfiles() {
+      profilesList.innerHTML = "<p>Loading profiles...</p>";
+      const { data, error } = await sbClient
+        .from("profiles")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        profilesList.innerHTML = "<p style='color:#b00020;'>Error loading profiles: " + escapeText(error.message) + "</p>";
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        profilesList.innerHTML = "<p>No profiles found yet.</p>";
+        return;
+      }
+
+      profilesList.innerHTML = data.map((p) => {
+        const disText = p.disability_type || p.disability_info || "";
+        return (
+          "<div class='profile-item'>" +
+            "<h3>" + escapeText(p.full_name) + (p.age ? " (" + escapeText(p.age) + ")" : "") + "</h3>" +
+            (p.gender ? "<p><strong>Gender:</strong> " + escapeText(p.gender) + "</p>" : "") +
+            (p.city ? "<p><strong>City:</strong> " + escapeText(p.city) + "</p>" : "") +
+            (disText ? "<p><strong>Disability / Accessibility:</strong> " + escapeText(disText) + "</p>" : "") +
+            (p.bio ? "<p><strong>About &amp; Expectations:</strong> " + escapeText(p.bio) + "</p>" : "") +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      statusEl.style.color = "#5b3291";
+      statusEl.textContent = "Saving profile...";
+
+      const payload = {
+        full_name: document.getElementById("fullName").value.trim(),
+        gender: document.getElementById("gender").value.trim(),
+        age: Number(document.getElementById("age").value),
+        city: document.getElementById("city").value.trim(),
+        disability_type: document.getElementById("disability").value.trim(),
+        bio: document.getElementById("bio").value.trim()
+      };
+
+      const { error } = await sbClient.from("profiles").insert([payload]);
+
+      if (error) {
+        statusEl.style.color = "#b00020";
+        statusEl.textContent = "Error saving profile: " + error.message;
+        return;
+      }
+
+      statusEl.style.color = "#1b6e2a";
+      statusEl.textContent = "Profile saved successfully!";
+      form.reset();
+      await loadProfiles();
+    });
+
+    refreshBtn.addEventListener("click", loadProfiles);
+    loadProfiles();
+  </script>
 </body>
 </html>
