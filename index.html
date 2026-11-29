@@ -26,7 +26,8 @@
     nav {
       display: flex;
       justify-content: center;
-      gap: 20px;
+      align-items: center;
+      gap: 18px;
       flex-wrap: wrap;
       padding: 14px;
       background: white;
@@ -41,6 +42,17 @@
       font-weight: bold;
       cursor: pointer;
     }
+    .lang-btn {
+      background: #5b3291;
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: #462373; }
     .container {
       max-width: 900px;
       margin: 24px auto;
@@ -98,6 +110,7 @@
       width: 18px;
       height: 18px;
       margin-top: 2px;
+      flex-shrink: 0;
     }
     .filter-bar {
       display: grid;
@@ -135,79 +148,86 @@
       color: #5b3291;
       font-weight: bold;
       text-decoration: none;
+      margin: 0 6px;
     }
   </style>
 </head>
 <body>
 
   <header id="home">
-    <h1>Able Hearts Matrimony</h1>
-    <p>A platform built with love, respect and inclusion.</p>
+    <h1 id="siteTitle">Able Hearts Matrimony</h1>
+    <p id="siteTagline">A platform built with love, respect and inclusion.</p>
   </header>
 
   <nav>
-    <a href="#home">Home</a>
-    <a href="#register">Register</a>
-    <a href="#profiles">Profiles</a>
-    <a href="#features">Features</a>
-    <a href="#about">About</a>
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="#home" id="navHome">Home</a>
+    <a href="#register" id="navRegister">Register</a>
+    <a href="#profiles" id="navProfiles">Profiles</a>
+    <a href="#features" id="navFeatures">Features</a>
+    <a href="#about" id="navAbout">About</a>
+    <a href="privacy.html" id="navPrivacy">Privacy Policy</a>
+    <a href="terms.html" id="navTerms">Terms</a>
+    <button class="lang-btn" type="button" id="langToggleBtn">తెలుగు</button>
   </nav>
 
   <div class="container">
     <section class="card">
-      <h2>Every Heart Deserves Love</h2>
-      <p>Welcome to Able Hearts Matrimony, a matrimonial platform created especially for persons with disabilities. Meet people, build meaningful relationships and find your life partner with dignity and respect.</p>
-      <a class="btn" href="#register">Create Profile</a>
-      <a class="btn" href="#profiles">View Profiles</a>
+      <h2 id="heroTitle">Every Heart Deserves Love</h2>
+      <p id="heroDesc">Welcome to Able Hearts Matrimony, a matrimonial platform created especially for persons with disabilities. Meet people, build meaningful relationships and find your life partner with dignity and respect.</p>
+      <a class="btn" href="#register" id="createProfileBtn">Create Profile</a>
+      <a class="btn" href="#profiles" id="viewProfilesBtn">View Profiles</a>
     </section>
 
     <section class="card" id="register">
-      <h2>Register Your Profile</h2>
+      <h2 id="registerTitle">Register Your Profile</h2>
       <form id="profileForm">
-        <label for="fullName">Full Name</label>
+        <label for="fullName" id="lblFullName">Full Name</label>
         <input id="fullName" type="text" placeholder="Enter full name" required />
 
-        <label for="gender">Gender</label>
+        <label for="gender" id="lblGender">Gender</label>
         <select id="gender" required>
-          <option value="">Select gender</option>
-          <option value="Male">Male</option>
-          <option value="Female">Female</option>
-          <option value="Other">Other</option>
+          <option value="" id="optSelectGender">Select gender</option>
+          <option value="Male" id="optMale">Male</option>
+          <option value="Female" id="optFemale">Female</option>
+          <option value="Other" id="optOther">Other</option>
         </select>
 
-        <label for="age">Age</label>
+        <label for="age" id="lblAge">Age</label>
         <input id="age" type="number" placeholder="Enter age (18+)" min="18" max="100" required />
 
-        <label for="city">City / District</label>
+        <label for="city" id="lblCity">City / District</label>
         <input id="city" type="text" placeholder="Enter city" required />
 
-        <label for="disability">Disability / Accessibility Preference</label>
+        <label for="disability" id="lblDisability">Disability / Accessibility Preference</label>
         <input id="disability" type="text" placeholder="Disability type & accessibility preference" />
 
-        <label for="bio">About Yourself &amp; Partner Expectations</label>
+        <label for="bio" id="lblBio">About Yourself &amp; Partner Expectations</label>
         <textarea id="bio" placeholder="Write a short note..."></textarea>
 
         <div class="consent-box">
           <input id="agreeTerms" type="checkbox" required />
-          <span>I confirm that I am 18 years or older and agree to display my profile details according to the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span>
+          <span id="consentText">
+            I confirm that I am 18 years or older and agree to the
+            <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and
+            <a href="privacy.html" target="_blank">Privacy Policy</a>.
+          </span>
         </div>
 
-        <button class="btn" type="submit">Save Profile</button>
+        <button class="btn" type="submit" id="saveProfileBtn">Save Profile</button>
         <div class="status" id="formStatus"></div>
       </form>
     </section>
 
     <section class="card" id="profiles">
-      <h2>Registered Profiles</h2>
+      <h2 id="profilesTitle">Registered Profiles</h2>
 
       <div class="filter-bar">
         <input id="searchInput" type="text" placeholder="Search by name, city, or disability..." />
         <select id="genderFilter">
-          <option value="">All Genders</option>
-          <option value="Male">Male</option>
-          <option value="Female">Female</option>
-          <option value="Other">Other</option>
+          <option value="" id="optAllGenders">All Genders</option>
+          <option value="Male" id="optFilterMale">Male</option>
+          <option value="Female" id="optFilterFemale">Female</option>
+          <option value="Other" id="optFilterOther">Other</option>
         </select>
         <button class="btn btn-secondary" type="button" id="clearFilterBtn" style="margin:0;">Clear</button>
       </div>
@@ -217,36 +237,40 @@
     </section>
 
     <section class="card" id="features">
-      <h2>Features</h2>
+      <h2 id="featuresTitle">Features</h2>
       <div class="grid-3">
         <div>
-          <h3>Inclusive Matrimony</h3>
-          <p>A welcoming matrimonial platform for persons with disabilities.</p>
+          <h3 id="feat1Title">Inclusive Matrimony</h3>
+          <p id="feat1Desc">A welcoming matrimonial platform for persons with disabilities.</p>
         </div>
         <div>
-          <h3>Privacy &amp; Respect</h3>
-          <p>Your dignity, privacy and personal choices matter.</p>
+          <h3 id="feat2Title">Privacy &amp; Respect</h3>
+          <p id="feat2Desc">Your dignity, privacy and personal choices matter.</p>
         </div>
         <div>
-          <h3>Meaningful Connections</h3>
-          <p>Find friendship, companionship and a compatible life partner.</p>
+          <h3 id="feat3Title">Meaningful Connections</h3>
+          <p id="feat3Desc">Find friendship, companionship and a compatible life partner.</p>
         </div>
       </div>
     </section>
 
     <section class="card" id="about">
-      <h2>About Able Hearts</h2>
-      <p>Able Hearts Matrimony aims to provide a respectful, accessible, and supportive space to connect individuals and families.</p>
+      <h2 id="aboutTitle">About Able Hearts</h2>
+      <p id="aboutDesc">Able Hearts Matrimony aims to provide a respectful, accessible, and supportive space to connect individuals and families.</p>
     </section>
 
     <section class="card" id="contact">
-      <h2>Contact</h2>
-      <p>For support, profile updates, or feedback, please review our <a href="privacy.html">Privacy Policy</a> or reach out via our official page.</p>
+      <h2 id="contactTitle">Contact</h2>
+      <p id="contactDesc">For support, profile updates, or feedback, please review our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.</p>
     </section>
   </div>
 
   <footer>
-    <p>&copy; 2026 Able Hearts Matrimony &bull; <a href="privacy.html">Privacy Policy</a></p>
+    <p>
+      &copy; 2026 Able Hearts Matrimony &bull;
+      <a href="privacy.html" id="footPrivacy">Privacy Policy</a> &bull;
+      <a href="terms.html" id="footTerms">Terms &amp; Conditions</a>
+    </p>
   </footer>
 
   <script>
@@ -255,6 +279,138 @@
 
     const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    const translations = {
+      en: {
+        toggleLabel: "తెలుగు",
+        siteTitle: "Able Hearts Matrimony",
+        siteTagline: "A platform built with love, respect and inclusion.",
+        navHome: "Home",
+        navRegister: "Register",
+        navProfiles: "Profiles",
+        navFeatures: "Features",
+        navAbout: "About",
+        navPrivacy: "Privacy Policy",
+        navTerms: "Terms",
+        heroTitle: "Every Heart Deserves Love",
+        heroDesc: "Welcome to Able Hearts Matrimony, a matrimonial platform created especially for persons with disabilities. Meet people, build meaningful relationships and find your life partner with dignity and respect.",
+        createProfileBtn: "Create Profile",
+        viewProfilesBtn: "View Profiles",
+        registerTitle: "Register Your Profile",
+        lblFullName: "Full Name",
+        fullNamePh: "Enter full name",
+        lblGender: "Gender",
+        optSelectGender: "Select gender",
+        optMale: "Male",
+        optFemale: "Female",
+        optOther: "Other",
+        lblAge: "Age",
+        agePh: "Enter age (18+)",
+        lblCity: "City / District",
+        cityPh: "Enter city",
+        lblDisability: "Disability / Accessibility Preference",
+        disabilityPh: "Disability type & accessibility preference",
+        lblBio: "About Yourself & Partner Expectations",
+        bioPh: "Write a short note...",
+        consentHtml: 'I confirm that I am 18 years or older and agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.',
+        saveProfileBtn: "Save Profile",
+        profilesTitle: "Registered Profiles",
+        searchPh: "Search by name, city, or disability...",
+        optAllGenders: "All Genders",
+        optFilterMale: "Male",
+        optFilterFemale: "Female",
+        optFilterOther: "Other",
+        clearFilterBtn: "Clear",
+        refreshBtn: "Refresh Profiles",
+        loadingText: "Loading profiles...",
+        noMatchText: "No matching profiles found.",
+        savingText: "Saving profile...",
+        savedSuccess: "Profile saved successfully!",
+        featuresTitle: "Features",
+        feat1Title: "Inclusive Matrimony",
+        feat1Desc: "A welcoming matrimonial platform for persons with disabilities.",
+        feat2Title: "Privacy & Respect",
+        feat2Desc: "Your dignity, privacy and personal choices matter.",
+        feat3Title: "Meaningful Connections",
+        feat3Desc: "Find friendship, companionship and a compatible life partner.",
+        aboutTitle: "About Able Hearts",
+        aboutDesc: "Able Hearts Matrimony aims to provide a respectful, accessible, and supportive space to connect individuals and families.",
+        contactTitle: "Contact",
+        contactDesc: 'For support, profile updates, or feedback, please review our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.',
+        footPrivacy: "Privacy Policy",
+        footTerms: "Terms & Conditions",
+        cardGender: "Gender",
+        cardCity: "City",
+        cardDisability: "Disability / Accessibility",
+        cardBio: "About & Expectations"
+      },
+      te: {
+        toggleLabel: "English",
+        siteTitle: "ఏబుల్ హార్ట్స్ మ్యాట్రిమోనీ",
+        siteTagline: "ప్రేమ, గౌరవం మరియు ఆదరణతో రూపొందించిన వేదిక.",
+        navHome: "హోమ్",
+        navRegister: "రిజిస్టర్",
+        navProfiles: "ప్రొఫైల్స్",
+        navFeatures: "ఫీచర్స్",
+        navAbout: "గురించి",
+        navPrivacy: "ప్రైవసీ పాలసీ",
+        navTerms: "నిబంధనలు",
+        heroTitle: "ప్రతి హృదయానికీ ప్రేమ, తోడు అవసరం",
+        heroDesc: "దివ్యాంగుల కోసం ప్రత్యేకంగా రూపొందించిన ఏబుల్ హార్ట్స్ మ్యాట్రిమోనీకి స్వాగతం. గౌరవప్రదమైన వాతావరణంలో పరిచయాలు పెంచుకుని, మీకు తగిన జీవిత భాగస్వామిని కనుగొనండి.",
+        createProfileBtn: "ప్రొఫైల్ క్రియేట్ చేయండి",
+        viewProfilesBtn: "ప్రొఫైల్స్ చూడండి",
+        registerTitle: "మీ ప్రొఫైల్ రిజిస్టర్ చేయండి",
+        lblFullName: "పూర్తి పేరు",
+        fullNamePh: "మీ పూర్తి పేరు రాయండి",
+        lblGender: "లింగం",
+        optSelectGender: "లింగం ఎంచుకోండి",
+        optMale: "పురుషుడు (Male)",
+        optFemale: "స్త్రీ (Female)",
+        optOther: "ఇతరులు (Other)",
+        lblAge: "వయస్సు",
+        agePh: "వయస్సు రాయండి (18+)",
+        lblCity: "నగరం / జిల్లా",
+        cityPh: "ఊరు లేదా జిల్లా రాయండి",
+        lblDisability: "డిసేబిలిటీ / సౌకర్యాల ప్రాధాన్యత",
+        disabilityPh: "డిసేబిలిటీ వివరాలు & అవసరమైన సౌకర్యాలు",
+        lblBio: "మీ గురించి & భాగస్వామి ఆశయాలు",
+        bioPh: "మీ గురించి చిన్న వివరణ రాయండి...",
+        consentHtml: 'నాకు 18 సంవత్సరాలు లేదా అంతకంటే ఎక్కువ వయస్సు ఉందని నిర్ధారిస్తూ, <a href="terms.html" target="_blank">నిబంధనలు (Terms)</a> మరియు <a href="privacy.html" target="_blank">ప్రైవసీ పాలసీ</a>కి అంగీకరిస్తున్నాను.',
+        saveProfileBtn: "ప్రొఫైల్ సేవ్ చేయండి",
+        profilesTitle: "నమోదైన ప్రొఫైల్స్",
+        searchPh: "పేరు, ఊరు లేదా డిసేబిలిటీ ద్వారా వెతకండి...",
+        optAllGenders: "అన్ని లింగాలు",
+        optFilterMale: "పురుషుడు (Male)",
+        optFilterFemale: "స్త్రీ (Female)",
+        optFilterOther: "ఇతరులు (Other)",
+        clearFilterBtn: "క్లియర్",
+        refreshBtn: "ప్రొఫైల్స్ రిఫ్రెష్",
+        loadingText: "ప్రొఫైల్స్ లోడ్ అవుతున్నాయి...",
+        noMatchText: "సరిపోయే ప్రొఫైల్స్ ఏవీ కనిపించలేదు.",
+        savingText: "ప్రొఫైల్ సేవ్ అవుతోంది...",
+        savedSuccess: "ప్రొఫైల్ విజయవంతంగా సేవ్ అయింది!",
+        featuresTitle: "ప్రత్యేకతలు",
+        feat1Title: "సమానత్వం & ఆదరణ",
+        feat1Desc: "దివ్యాంగుల కోసం ప్రత్యేకంగా రూపొందించిన ఆత్మీయ వేదిక.",
+        feat2Title: "ప్రైవసీ & గౌరవం",
+        feat2Desc: "మీ గౌరవం, గోప్యత మరియు వ్యక్తిగత నిర్ణయాలకు ప్రాధాన్యత.",
+        feat3Title: "అర్థవంతమైన బంధాలు",
+        feat3Desc: "స్నేహం, తోడు మరియు అనుకూలమైన జీవిత భాగస్వామిని కనుగొనండి.",
+        aboutTitle: "ఏబుల్ హార్ట్స్ గురించి",
+        aboutDesc: "వ్యక్తులు మరియు కుటుంబాలను గౌరవంగా, సులభంగా కలిపే సహాయక వేదికగా ఏబుల్ హార్ట్స్ మ్యాట్రిమోనీ నిలుస్తుంది.",
+        contactTitle: "సంప్రదించండి",
+        contactDesc: 'సహాయం, ప్రొఫైల్ మార్పులు లేదా అభిప్రాయాల కోసం మా <a href="privacy.html">ప్రైవసీ పాలసీ</a> మరియు <a href="terms.html">నిబంధనలు (Terms)</a> చూడండి.',
+        footPrivacy: "ప్రైవసీ పాలసీ",
+        footTerms: "నిబంధనలు (Terms)",
+        cardGender: "లింగం",
+        cardCity: "ఊరు / జిల్లా",
+        cardDisability: "డిసేబిలిటీ / సౌకర్యాలు",
+        cardBio: "వివరాలు & ఆశయాలు"
+      }
+    };
+
+    let currentLang = "en";
+    let allProfiles = [];
+
     const form = document.getElementById("profileForm");
     const statusEl = document.getElementById("formStatus");
     const profilesList = document.getElementById("profilesList");
@@ -262,8 +418,7 @@
     const searchInput = document.getElementById("searchInput");
     const genderFilter = document.getElementById("genderFilter");
     const clearFilterBtn = document.getElementById("clearFilterBtn");
-
-    let allProfiles = [];
+    const langToggleBtn = document.getElementById("langToggleBtn");
 
     function escapeText(value) {
       const div = document.createElement("div");
@@ -271,96 +426,67 @@
       return div.innerHTML;
     }
 
-    function renderProfiles() {
-      const query = searchInput.value.trim().toLowerCase();
-      const selectedGender = genderFilter.value;
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.documentElement.lang = lang;
 
-      const filtered = allProfiles.filter((p) => {
-        const matchesGender = !selectedGender || (p.gender || "").toLowerCase() === selectedGender.toLowerCase();
-        const combinedText = [
-          p.full_name,
-          p.city,
-          p.disability_type,
-          p.disability_info,
-          p.bio
-        ].join(" ").toLowerCase();
-        const matchesSearch = !query || combinedText.includes(query);
-        return matchesGender && matchesSearch;
-      });
+      langToggleBtn.textContent = t.toggleLabel;
+      document.getElementById("siteTitle").textContent = t.siteTitle;
+      document.getElementById("siteTagline").textContent = t.siteTagline;
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navRegister").textContent = t.navRegister;
+      document.getElementById("navProfiles").textContent = t.navProfiles;
+      document.getElementById("navFeatures").textContent = t.navFeatures;
+      document.getElementById("navAbout").textContent = t.navAbout;
+      document.getElementById("navPrivacy").textContent = t.navPrivacy;
+      document.getElementById("navTerms").textContent = t.navTerms;
 
-      if (filtered.length === 0) {
-        profilesList.innerHTML = "<p>No matching profiles found.</p>";
-        return;
-      }
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("createProfileBtn").textContent = t.createProfileBtn;
+      document.getElementById("viewProfilesBtn").textContent = t.viewProfilesBtn;
 
-      profilesList.innerHTML = filtered.map((p) => {
-        const disText = p.disability_type || p.disability_info || "";
-        return (
-          "<div class='profile-item'>" +
-            "<h3>" + escapeText(p.full_name) + (p.age ? " (" + escapeText(p.age) + ")" : "") + "</h3>" +
-            (p.gender ? "<p><strong>Gender:</strong> " + escapeText(p.gender) + "</p>" : "") +
-            (p.city ? "<p><strong>City:</strong> " + escapeText(p.city) + "</p>" : "") +
-            (disText ? "<p><strong>Disability / Accessibility:</strong> " + escapeText(disText) + "</p>" : "") +
-            (p.bio ? "<p><strong>About &amp; Expectations:</strong> " + escapeText(p.bio) + "</p>" : "") +
-          "</div>"
-        );
-      }).join("");
-    }
+      document.getElementById("registerTitle").textContent = t.registerTitle;
+      document.getElementById("lblFullName").textContent = t.lblFullName;
+      document.getElementById("fullName").placeholder = t.fullNamePh;
+      document.getElementById("lblGender").textContent = t.lblGender;
+      document.getElementById("optSelectGender").textContent = t.optSelectGender;
+      document.getElementById("optMale").textContent = t.optMale;
+      document.getElementById("optFemale").textContent = t.optFemale;
+      document.getElementById("optOther").textContent = t.optOther;
 
-    async function loadProfiles() {
-      profilesList.innerHTML = "<p>Loading profiles...</p>";
-      const { data, error } = await sbClient
-        .from("profiles")
-        .select("*")
-        .order("created_at", { ascending: false });
+      document.getElementById("lblAge").textContent = t.lblAge;
+      document.getElementById("age").placeholder = t.agePh;
+      document.getElementById("lblCity").textContent = t.lblCity;
+      document.getElementById("city").placeholder = t.cityPh;
+      document.getElementById("lblDisability").textContent = t.lblDisability;
+      document.getElementById("disability").placeholder = t.disabilityPh;
+      document.getElementById("lblBio").textContent = t.lblBio;
+      document.getElementById("bio").placeholder = t.bioPh;
+      document.getElementById("consentText").innerHTML = t.consentHtml;
+      document.getElementById("saveProfileBtn").textContent = t.saveProfileBtn;
 
-      if (error) {
-        profilesList.innerHTML = "<p style='color:#b00020;'>Error loading profiles: " + escapeText(error.message) + "</p>";
-        return;
-      }
+      document.getElementById("profilesTitle").textContent = t.profilesTitle;
+      searchInput.placeholder = t.searchPh;
+      document.getElementById("optAllGenders").textContent = t.optAllGenders;
+      document.getElementById("optFilterMale").textContent = t.optFilterMale;
+      document.getElementById("optFilterFemale").textContent = t.optFilterFemale;
+      document.getElementById("optFilterOther").textContent = t.optFilterOther;
+      clearFilterBtn.textContent = t.clearFilterBtn;
+      refreshBtn.textContent = t.refreshBtn;
 
-      allProfiles = data || [];
-      renderProfiles();
-    }
+      document.getElementById("featuresTitle").textContent = t.featuresTitle;
+      document.getElementById("feat1Title").textContent = t.feat1Title;
+      document.getElementById("feat1Desc").textContent = t.feat1Desc;
+      document.getElementById("feat2Title").textContent = t.feat2Title;
+      document.getElementById("feat2Desc").textContent = t.feat2Desc;
+      document.getElementById("feat3Title").textContent = t.feat3Title;
+      document.getElementById("feat3Desc").textContent = t.feat3Desc;
 
-    form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      statusEl.style.color = "#5b3291";
-      statusEl.textContent = "Saving profile...";
-
-      const payload = {
-        full_name: document.getElementById("fullName").value.trim(),
-        gender: document.getElementById("gender").value.trim(),
-        age: Number(document.getElementById("age").value),
-        city: document.getElementById("city").value.trim(),
-        disability_type: document.getElementById("disability").value.trim(),
-        bio: document.getElementById("bio").value.trim()
-      };
-
-      const { error } = await sbClient.from("profiles").insert([payload]);
-
-      if (error) {
-        statusEl.style.color = "#b00020";
-        statusEl.textContent = "Error saving profile: " + error.message;
-        return;
-      }
-
-      statusEl.style.color = "#1b6e2a";
-      statusEl.textContent = "Profile saved successfully!";
-      form.reset();
-      await loadProfiles();
-    });
-
-    searchInput.addEventListener("input", renderProfiles);
-    genderFilter.addEventListener("change", renderProfiles);
-    clearFilterBtn.addEventListener("click", function () {
-      searchInput.value = "";
-      genderFilter.value = "";
-      renderProfiles();
-    });
-    refreshBtn.addEventListener("click", loadProfiles);
-
-    loadProfiles();
-  </script>
-</body>
-</html>
+      document.getElementById("aboutTitle").textContent = t.aboutTitle;
+      document.getElementById("aboutDesc").textContent = t.aboutDesc;
+      document.getElementById("contactTitle").textContent = t.contactTitle;
+      document.getElementById("contactDesc").innerHTML = t.contactDesc;
+      document.getElementById("footPrivacy").textContent = t.footPrivacy;
+      document.ge
