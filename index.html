@@ -114,13 +114,19 @@
     }
     .filter-bar {
       display: grid;
-      grid-template-columns: 2fr 1fr auto;
+      grid-template-columns: 2fr 1fr 1fr auto;
       gap: 10px;
       margin-top: 14px;
       margin-bottom: 10px;
     }
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .filter-bar { grid-template-columns: 1fr; }
+    }
+    .profile-count {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #4b287a;
     }
     .profile-item {
       border: 1px solid #e3dcf0;
@@ -128,6 +134,14 @@
       border-radius: 10px;
       padding: 14px;
       margin-top: 12px;
+    }
+    .safety-box {
+      background: #f4effa;
+      border-left: 4px solid #5b3291;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 14px;
     }
     .status {
       margin-top: 12px;
@@ -229,11 +243,17 @@
           <option value="Female" id="optFilterFemale">Female</option>
           <option value="Other" id="optFilterOther">Other</option>
         </select>
+        <input id="minAgeFilter" type="number" min="18" max="100" placeholder="Min Age" />
         <button class="btn btn-secondary" type="button" id="clearFilterBtn" style="margin:0;">Clear</button>
       </div>
 
       <button class="btn" type="button" id="refreshBtn">Refresh Profiles</button>
+      <div class="profile-count" id="profileCount"></div>
       <div id="profilesList">Loading profiles...</div>
+
+      <div class="safety-box" id="safetyNote">
+        <strong>Safety &amp; Connection Note:</strong> Please verify profile details with family support before sharing personal contact details or meeting in person. If you notice any inappropriate or false profile, please contact us so we can review and remove it.
+      </div>
     </section>
 
     <section class="card" id="features">
@@ -313,18 +333,24 @@
         bioPh: "Write a short note...",
         consentHtml: 'I confirm that I am 18 years or older and agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.',
         saveProfileBtn: "Save Profile",
+        savingBtn: "Saving...",
         profilesTitle: "Registered Profiles",
         searchPh: "Search by name, city, or disability...",
         optAllGenders: "All Genders",
         optFilterMale: "Male",
         optFilterFemale: "Female",
         optFilterOther: "Other",
+        minAgePh: "Min Age",
         clearFilterBtn: "Clear",
         refreshBtn: "Refresh Profiles",
+        showingCount: function (count) {
+          return "Showing " + count + (count === 1 ? " profile" : " profiles");
+        },
         loadingText: "Loading profiles...",
         noMatchText: "No matching profiles found.",
         savingText: "Saving profile...",
         savedSuccess: "Profile saved successfully!",
+        safetyHtml: "<strong>Safety &amp; Connection Note:</strong> Please verify profile details with family support before sharing personal contact details or meeting in person. If you notice any inappropriate or false profile, please contact us so we can review and remove it.",
         featuresTitle: "Features",
         feat1Title: "Inclusive Matrimony",
         feat1Desc: "A welcoming matrimonial platform for persons with disabilities.",
@@ -376,18 +402,24 @@
         bioPh: "మీ గురించి చిన్న వివరణ రాయండి...",
         consentHtml: 'నాకు 18 సంవత్సరాలు లేదా అంతకంటే ఎక్కువ వయస్సు ఉందని నిర్ధారిస్తూ, <a href="terms.html" target="_blank">నిబంధనలు (Terms)</a> మరియు <a href="privacy.html" target="_blank">ప్రైవసీ పాలసీ</a>కి అంగీకరిస్తున్నాను.',
         saveProfileBtn: "ప్రొఫైల్ సేవ్ చేయండి",
+        savingBtn: "సేవ్ అవుతోంది...",
         profilesTitle: "నమోదైన ప్రొఫైల్స్",
         searchPh: "పేరు, ఊరు లేదా డిసేబిలిటీ ద్వారా వెతకండి...",
         optAllGenders: "అన్ని లింగాలు",
         optFilterMale: "పురుషుడు (Male)",
         optFilterFemale: "స్త్రీ (Female)",
         optFilterOther: "ఇతరులు (Other)",
+        minAgePh: "కనీస వయస్సు",
         clearFilterBtn: "క్లియర్",
         refreshBtn: "ప్రొఫైల్స్ రిఫ్రెష్",
+        showingCount: function (count) {
+          return count + " ప్రొఫైల్స్ కనిపిస్తున్నాయి";
+        },
         loadingText: "ప్రొఫైల్స్ లోడ్ అవుతున్నాయి...",
         noMatchText: "సరిపోయే ప్రొఫైల్స్ ఏవీ కనిపించలేదు.",
         savingText: "ప్రొఫైల్ సేవ్ అవుతోంది...",
         savedSuccess: "ప్రొఫైల్ విజయవంతంగా సేవ్ అయింది!",
+        safetyHtml: "<strong>భద్రత &amp; పరిచయ సూచన:</strong> వ్యక్తిగత వివరాలు పంచుకునే ముందు లేదా కలిసే ముందు కుటుంబ సభ్యుల సహకారంతో వివరాలను నిర్ధారించుకోండి. తప్పుడు లేదా అనుచిత ప్రొఫైల్స్ కనిపిస్తే దయచేసి మమ్మల్ని సంప్రదించండి.",
         featuresTitle: "ప్రత్యేకతలు",
         feat1Title: "సమానత్వం & ఆదరణ",
         feat1Desc: "దివ్యాంగుల కోసం ప్రత్యేకంగా రూపొందించిన ఆత్మీయ వేదిక.",
@@ -412,11 +444,14 @@
     let allProfiles = [];
 
     const form = document.getElementById("profileForm");
+    const saveProfileBtn = document.getElementById("saveProfileBtn");
     const statusEl = document.getElementById("formStatus");
+    const profileCountEl = document.getElementById("profileCount");
     const profilesList = document.getElementById("profilesList");
     const refreshBtn = document.getElementById("refreshBtn");
     const searchInput = document.getElementById("searchInput");
     const genderFilter = document.getElementById("genderFilter");
+    const minAgeFilter = document.getElementById("minAgeFilter");
     const clearFilterBtn = document.getElementById("clearFilterBtn");
     const langToggleBtn = document.getElementById("langToggleBtn");
 
@@ -459,34 +494,4 @@
       document.getElementById("lblAge").textContent = t.lblAge;
       document.getElementById("age").placeholder = t.agePh;
       document.getElementById("lblCity").textContent = t.lblCity;
-      document.getElementById("city").placeholder = t.cityPh;
-      document.getElementById("lblDisability").textContent = t.lblDisability;
-      document.getElementById("disability").placeholder = t.disabilityPh;
-      document.getElementById("lblBio").textContent = t.lblBio;
-      document.getElementById("bio").placeholder = t.bioPh;
-      document.getElementById("consentText").innerHTML = t.consentHtml;
-      document.getElementById("saveProfileBtn").textContent = t.saveProfileBtn;
-
-      document.getElementById("profilesTitle").textContent = t.profilesTitle;
-      searchInput.placeholder = t.searchPh;
-      document.getElementById("optAllGenders").textContent = t.optAllGenders;
-      document.getElementById("optFilterMale").textContent = t.optFilterMale;
-      document.getElementById("optFilterFemale").textContent = t.optFilterFemale;
-      document.getElementById("optFilterOther").textContent = t.optFilterOther;
-      clearFilterBtn.textContent = t.clearFilterBtn;
-      refreshBtn.textContent = t.refreshBtn;
-
-      document.getElementById("featuresTitle").textContent = t.featuresTitle;
-      document.getElementById("feat1Title").textContent = t.feat1Title;
-      document.getElementById("feat1Desc").textContent = t.feat1Desc;
-      document.getElementById("feat2Title").textContent = t.feat2Title;
-      document.getElementById("feat2Desc").textContent = t.feat2Desc;
-      document.getElementById("feat3Title").textContent = t.feat3Title;
-      document.getElementById("feat3Desc").textContent = t.feat3Desc;
-
-      document.getElementById("aboutTitle").textContent = t.aboutTitle;
-      document.getElementById("aboutDesc").textContent = t.aboutDesc;
-      document.getElementById("contactTitle").textContent = t.contactTitle;
-      document.getElementById("contactDesc").innerHTML = t.contactDesc;
-      document.getElementById("footPrivacy").textContent = t.footPrivacy;
-      document.ge
+      document.getElementById("c
