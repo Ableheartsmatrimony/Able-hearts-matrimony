@@ -67,13 +67,18 @@
       margin-top: 8px;
     }
     .btn:hover { background: #462373; }
+    .btn-secondary {
+      background: #ebe4f5;
+      color: #4b287a;
+    }
+    .btn-secondary:hover { background: #dcd0ee; }
     label {
       display: block;
       margin-top: 12px;
       margin-bottom: 5px;
       font-weight: bold;
     }
-    input, textarea, select {
+    input[type="text"], input[type="number"], textarea, select {
       width: 100%;
       padding: 10px;
       border: 1px solid #ccc;
@@ -82,6 +87,28 @@
       font-family: inherit;
     }
     textarea { min-height: 90px; }
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+    .consent-box input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+    }
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) {
+      .filter-bar { grid-template-columns: 1fr; }
+    }
     .profile-item {
       border: 1px solid #e3dcf0;
       background: #fbf9fe;
@@ -98,6 +125,17 @@
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #5b5370;
+      font-size: 14px;
+    }
+    footer a {
+      color: #5b3291;
+      font-weight: bold;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -113,7 +151,7 @@
     <a href="#profiles">Profiles</a>
     <a href="#features">Features</a>
     <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
   </nav>
 
   <div class="container">
@@ -139,7 +177,7 @@
         </select>
 
         <label for="age">Age</label>
-        <input id="age" type="number" placeholder="Enter age" min="18" max="100" required />
+        <input id="age" type="number" placeholder="Enter age (18+)" min="18" max="100" required />
 
         <label for="city">City / District</label>
         <input id="city" type="text" placeholder="Enter city" required />
@@ -150,6 +188,11 @@
         <label for="bio">About Yourself &amp; Partner Expectations</label>
         <textarea id="bio" placeholder="Write a short note..."></textarea>
 
+        <div class="consent-box">
+          <input id="agreeTerms" type="checkbox" required />
+          <span>I confirm that I am 18 years or older and agree to display my profile details according to the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span>
+        </div>
+
         <button class="btn" type="submit">Save Profile</button>
         <div class="status" id="formStatus"></div>
       </form>
@@ -157,6 +200,18 @@
 
     <section class="card" id="profiles">
       <h2>Registered Profiles</h2>
+
+      <div class="filter-bar">
+        <input id="searchInput" type="text" placeholder="Search by name, city, or disability..." />
+        <select id="genderFilter">
+          <option value="">All Genders</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <button class="btn btn-secondary" type="button" id="clearFilterBtn" style="margin:0;">Clear</button>
+      </div>
+
       <button class="btn" type="button" id="refreshBtn">Refresh Profiles</button>
       <div id="profilesList">Loading profiles...</div>
     </section>
@@ -186,9 +241,13 @@
 
     <section class="card" id="contact">
       <h2>Contact</h2>
-      <p>For support and feedback, reach out via our official page.</p>
+      <p>For support, profile updates, or feedback, please review our <a href="privacy.html">Privacy Policy</a> or reach out via our official page.</p>
     </section>
   </div>
+
+  <footer>
+    <p>&copy; 2026 Able Hearts Matrimony &bull; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
 
   <script>
     const SUPABASE_URL = "https://bcjqtprcdypupepjfuvu.supabase.co";
@@ -200,11 +259,52 @@
     const statusEl = document.getElementById("formStatus");
     const profilesList = document.getElementById("profilesList");
     const refreshBtn = document.getElementById("refreshBtn");
+    const searchInput = document.getElementById("searchInput");
+    const genderFilter = document.getElementById("genderFilter");
+    const clearFilterBtn = document.getElementById("clearFilterBtn");
+
+    let allProfiles = [];
 
     function escapeText(value) {
       const div = document.createElement("div");
       div.textContent = value || "";
       return div.innerHTML;
+    }
+
+    function renderProfiles() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedGender = genderFilter.value;
+
+      const filtered = allProfiles.filter((p) => {
+        const matchesGender = !selectedGender || (p.gender || "").toLowerCase() === selectedGender.toLowerCase();
+        const combinedText = [
+          p.full_name,
+          p.city,
+          p.disability_type,
+          p.disability_info,
+          p.bio
+        ].join(" ").toLowerCase();
+        const matchesSearch = !query || combinedText.includes(query);
+        return matchesGender && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        profilesList.innerHTML = "<p>No matching profiles found.</p>";
+        return;
+      }
+
+      profilesList.innerHTML = filtered.map((p) => {
+        const disText = p.disability_type || p.disability_info || "";
+        return (
+          "<div class='profile-item'>" +
+            "<h3>" + escapeText(p.full_name) + (p.age ? " (" + escapeText(p.age) + ")" : "") + "</h3>" +
+            (p.gender ? "<p><strong>Gender:</strong> " + escapeText(p.gender) + "</p>" : "") +
+            (p.city ? "<p><strong>City:</strong> " + escapeText(p.city) + "</p>" : "") +
+            (disText ? "<p><strong>Disability / Accessibility:</strong> " + escapeText(disText) + "</p>" : "") +
+            (p.bio ? "<p><strong>About &amp; Expectations:</strong> " + escapeText(p.bio) + "</p>" : "") +
+          "</div>"
+        );
+      }).join("");
     }
 
     async function loadProfiles() {
@@ -219,23 +319,8 @@
         return;
       }
 
-      if (!data || data.length === 0) {
-        profilesList.innerHTML = "<p>No profiles found yet.</p>";
-        return;
-      }
-
-      profilesList.innerHTML = data.map((p) => {
-        const disText = p.disability_type || p.disability_info || "";
-        return (
-          "<div class='profile-item'>" +
-            "<h3>" + escapeText(p.full_name) + (p.age ? " (" + escapeText(p.age) + ")" : "") + "</h3>" +
-            (p.gender ? "<p><strong>Gender:</strong> " + escapeText(p.gender) + "</p>" : "") +
-            (p.city ? "<p><strong>City:</strong> " + escapeText(p.city) + "</p>" : "") +
-            (disText ? "<p><strong>Disability / Accessibility:</strong> " + escapeText(disText) + "</p>" : "") +
-            (p.bio ? "<p><strong>About &amp; Expectations:</strong> " + escapeText(p.bio) + "</p>" : "") +
-          "</div>"
-        );
-      }).join("");
+      allProfiles = data || [];
+      renderProfiles();
     }
 
     form.addEventListener("submit", async function (e) {
@@ -266,7 +351,15 @@
       await loadProfiles();
     });
 
+    searchInput.addEventListener("input", renderProfiles);
+    genderFilter.addEventListener("change", renderProfiles);
+    clearFilterBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      genderFilter.value = "";
+      renderProfiles();
+    });
     refreshBtn.addEventListener("click", loadProfiles);
+
     loadProfiles();
   </script>
 </body>
